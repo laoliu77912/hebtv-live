@@ -28,3 +28,6 @@ jobs:
           git add live.m3u
           git diff --cached --quiet || git commit -m "update live"
           git push
+
+      - name: purge-cdn
+        run: curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/null
