@@ -1,30 +1,30 @@
-名称：更新河北台直播源
+name: update-live
 
-在：
-  日程：
-- cron: "30 * * * *" → 在每小时的30分运行
-  工作流_调度：
+on:
+  schedule:
+    - cron: "30 * * * *"
+  workflow_dispatch:
 
-权限：
-  内容：写入
+permissions:
+  contents: write
 
-职位：
-  更新：
-    运行环境：ubuntu-latest
-    步骤：
-- 使用：actions/checkout@v4
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-- 使用：actions/setup-python@v5
-        与：
+      - uses: actions/setup-python@v5
+        with:
           python-version: "3.11"
 
-- 名称：生成最新直播源
-        运行：python generate.py
+      - name: generate
+        run: python generate.py
 
-- 名称：提交更新
-        运行: |
+      - name: commit
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add live.m3u
-          git diff --cached --quiet || git commit -m "更新直播源"
-          git 推送
+          git diff --cached --quiet || git commit -m "update live"
+          git push
