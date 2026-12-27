@@ -1,33 +1,57 @@
-name: update-live
+名称：更新直播: update-live
 
-on:
-  schedule:
-    - cron: "30 * * * *"
-  workflow_dispatch:
+在：:
+  日程：schedule:
+    - cron: "30 * * * *"cron: "30 * * * *"
+  工作流触发：workflow_dispatch:
 
-permissions:
-  contents: write
+权限：:
+  目录：写入contents: write
 
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+职位：:
+  更新：update:
+    运行环境：最新版 Ubunturuns-on: ubuntu-latest
+    步骤：steps:
+      - 使用：actions/checkout@v4uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - 使用：actions/setup-python@v5uses: actions/setup-python@v5
+        使用：with:
+          python-version: "3.11"python-version: "3.11"
 
-      - name: generate
-        run: python generate.py
+      - 名称：生成name: generate
+        运行：python generate.pyrun: python generate.py
 
-      - name: commit
-        run: |
+      - 名称：提交name: commit
+        运行：|run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add live.m3u
-          git diff --cached --quiet || git commit -m "update live"
-          git push
-
-      - name: purge-cdn
-        run: curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/null
+          git diff --cached --quiet || git commit -m "更新上线"
+          git 推送
+        - name: push-to-gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import base64, json, os, urllib.request
+          token = os.environ["GITEE_TOKEN"]
+          api = "https://gitee.com/api/v5/repos/l1981liu/hebtv-live/contents/live.m3u"
+          with open("live.m3u", "rb") as f:
+              content = base64.b64encode(f.read()).decode()
+          sha = None
+          try:
+              req = urllib.request.Request(api + "?ref=main&access_token=" + token)
+              with urllib.request.urlopen(req) as r:
+                  sha = json.load(r)["sha"]
+          except Exception:
+              pass
+          payload = {"access_token": token, "content": content, "branch": "main", "message": "update live.m3u"}
+          if sha:
+              payload["sha"] = sha
+          req = urllib.request.Request(api, data=json.dumps(payload).encode(),
+                                       headers={"Content-Type": "application/json"}, method="PUT")
+          with urllib.request.urlopen(req) as r:
+              print("gitee upload:", r.status)
+          PYEOF  
+      - 名称：清除 CDNname: purge-cdn
+        运行：curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/nullrun: curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/null
