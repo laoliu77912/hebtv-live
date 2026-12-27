@@ -1,34 +1,35 @@
-名称：更新直播: update-live
+name: update-live
 
-在：:
-  日程：schedule:
-    - cron: "30 * * * *"cron: "30 * * * *"
-  工作流触发：workflow_dispatch:
+on:
+  schedule:
+    - cron: "30 * * * *"
+  workflow_dispatch:
 
-权限：:
-  目录：写入contents: write
+permissions:
+  contents: write
 
-职位：:
-  更新：update:
-    运行环境：最新版 Ubunturuns-on: ubuntu-latest
-    步骤：steps:
-      - 使用：actions/checkout@v4uses: actions/checkout@v4
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-      - 使用：actions/setup-python@v5uses: actions/setup-python@v5
-        使用：with:
-          python-version: "3.11"python-version: "3.11"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-      - 名称：生成name: generate
-        运行：python generate.pyrun: python generate.py
+      - name: generate
+        run: python generate.py
 
-      - 名称：提交name: commit
-        运行：|run: |
+      - name: commit
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add live.m3u
-          git diff --cached --quiet || git commit -m "更新上线"
-          git 推送
-        - name: push-to-gitee
+          git diff --cached --quiet || git commit -m "update live"
+          git push
+
+      - name: push-to-gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: |
@@ -52,6 +53,7 @@
                                        headers={"Content-Type": "application/json"}, method="PUT")
           with urllib.request.urlopen(req) as r:
               print("gitee upload:", r.status)
-          PYEOF  
-      - 名称：清除 CDNname: purge-cdn
-        运行：curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/nullrun: curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/null
+          PYEOF
+
+      - name: purge-cdn
+        run: curl -s "https://purge.jsdelivr.net/gh/laoliu77912/hebtv-live@main/live.m3u" > /dev/null
