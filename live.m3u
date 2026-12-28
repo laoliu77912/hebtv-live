@@ -104,16 +104,16 @@ http://43.136.176.50:4099/956904896
 #EXTINF:-1 tvg-id="大湾区卫视" tvg-name="大湾区卫视" tvg-logo="http://wapx.cmvideo.cn:8080/publish/poms/image/2200/322/852/202304081513_1677570739176_H32_1080.webp" group-title="卫视",大湾区卫视
 http://43.136.176.50:4099/608917627
 #EXTINF:-1 tvg-name="河北卫视" group-title="河北广电",河北卫视
-https://tv.pull.hebtv.com/jishi/weishipindao.m3u8?t=1798481885&k=8dee0f6237e5a633c09da750b5037660
+https://tv.pull.hebtv.com/jishi/weishipindao.m3u8?t=1798485423&k=a7a5b597424179037af59e2f6b86a2b7
 #EXTINF:-1 tvg-name="经济生活" group-title="河北广电",经济生活
-https://tv.pull.hebtv.com/jishi/jingjishenghuo.m3u8?t=1798481885&k=158873e689737f0d071060dcc1295f31
+https://tv.pull.hebtv.com/jishi/jingjishenghuo.m3u8?t=1798485423&k=084a46af7a328ccd10c19e4a49b10998
 #EXTINF:-1 tvg-name="河北都市" group-title="河北广电",河北都市
-https://tv.pull.hebtv.com/jishi/dushipindao.m3u8?t=1798481885&k=528f3d95e3ee21d24466ffcd0d2b618e
+https://tv.pull.hebtv.com/jishi/dushipindao.m3u8?t=1798485423&k=236b380e8498ea6917e9d139e644749f
 #EXTINF:-1 tvg-name="文旅体育" group-title="河北广电",文旅体育
-https://tv.pull.hebtv.com/zhibo/yingshijupindao.m3u8?t=1798481885&k=6db6ef643e3f5306c98c79d0fdce26e8
+https://tv.pull.hebtv.com/zhibo/yingshijupindao.m3u8?t=1798485423&k=b0410f8287fb507af955743c28bb1f69
 #EXTINF:-1 tvg-name="少儿科教" group-title="河北广电",少儿科教
-https://tv.pull.hebtv.com/jishi/shaoerkejiao.m3u8?t=1798481885&k=dac2a9f61e63e8eb781c6c99117012c4
+https://tv.pull.hebtv.com/jishi/shaoerkejiao.m3u8?t=1798485423&k=92a3eee4e5b9b52e51b9e60a715a68f6
 #EXTINF:-1 tvg-name="三农频道" group-title="河北广电",三农频道
-https://tv.pull.hebtv.com/jishi/nongminpindao.m3u8?t=1798481885&k=fbd938a2ad865ae144bb46e5005ec843
+https://tv.pull.hebtv.com/jishi/nongminpindao.m3u8?t=1798485423&k=b96a507148ea9a31dabdc9911e46ceaf
 #EXTINF:-1 tvg-name="三佳购物" group-title="河北广电",三佳购物
-https://tv.pull.hebtv.com/zhibo/sanjiagouwu.m3u8?t=1798481885&k=37f9023342e17cfdb2d92170f2c0a639
+https://tv.pull.hebtv.com/zhibo/sanjiagouwu.m3u8?t=1798485423&k=e6402510c34c33c61430fcb3f2f5bbef
